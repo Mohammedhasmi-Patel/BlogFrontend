@@ -26,7 +26,7 @@ export interface AuthResponseDTO {
   Bio: string;
 }
 
-export interface LoginResponseDTO extends AuthResponseDTO {}
+export type LoginResponseDTO = AuthResponseDTO;
 
 export interface RegisterResponseDTO extends AuthResponseDTO {
   CreatedAt: string;

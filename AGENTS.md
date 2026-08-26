@@ -1,64 +1,81 @@
+# Next.js Agent Rules
+
 <!-- BEGIN:nextjs-agent-rules -->
 
-# This is NOT the Next.js you know
-
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
-
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+> **This is NOT the Next.js you know**
+>
+> This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+>
+> This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
 
-project rules 
+# Project Rules
 
-1.mandatory.
+## 1. Mandatory
 
-make sure the component not cross 300 lines of code 
+* Make sure the component does not cross **300 lines of code**.
+* There should always be consistency. Inside a page, we will wrap the form like this:
+* Before implementing any feature, ask me for the **Request DTO** and **Response DTO** name that matches the backend.
+* We will use **Redux Toolkit** for state management and **Redux Persist** for the token.
+* Use **Axios** for API calls. Rather than adding the JWT token everywhere, configure it in Axios.
+* Build **one feature at a time**, like Login, then Register.
+* Use **shadcn** for UI.
 
-2.there is always consistency , inisde page we will wrap form like this
+# Types
 
-3.before implementing any feature ask me request response dto name which is match with backend.
+It doesn't matter whether there is one file or multiple files. Always use folder naming.
 
-4. will use redux toolkit for state management & redux persist for token
-5.axios for api calls & rather than adding the jwt token everywhere will configure in axios.
-6. build one feature at time like login register.
-7. use shadcn for ui.
+For example, if the type is defined based on `Blog`, then create a folder:
 
+```text
+Blog/
+```
 
-1) types 
+Use **PascalCase**, same as `Category`.
 
-it doesnt matter either there is one file or multiple always use folder naming 
-like if the type is define based blog then create folder
-Blog (PascalCase) Same As Category 
+## Naming Convention for Types
 
-Naming Convention for types 
-  if the request dto then use like this 
+For Request DTOs, use the following convention.
 
-  we will add request & response based on feature wise.
-  like Auth
-    -auth.type.ts now we will use interface like this 
-    make sure that file name shouild be always like this 
-    
-    FileNameRequestDTO
-    FileNameResponseDTO
+We will add Request and Response based on the feature.
 
-    example 
+For example:
 
-    export interface LoginRequestDTO {
-    Email: string;
-    Password: string;
+```text
+Auth/
+```
+
+Use the following file naming convention:
+
+```text
+FileNameRequestDTO
+FileNameResponseDTO
+```
+
+### Example
+
+```typescript
+export interface LoginRequestDTO {
+  Email: string;
+  Password: string;
 }
+```
 
+# Component Convention
 
+Follow this convention:
+
+```typescript
 import React from 'react';
-
-follow this convention 
 
 export default function Login() {
   return (
     <div>
-      <LoginForm/>
+      <LoginForm />
     </div>
   );
 }
 
-
+#dont use localstorage everywhere just create one localstorag.ts file inisde lib folder and use that
+```
