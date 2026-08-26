@@ -6,18 +6,23 @@ export interface AuthState {
   user: AuthResponseDTO | null;
   token: string | null;
   isAuthenticated: boolean;
+  isLoading: boolean;
 }
 
 const initialState: AuthState = {
   user: null,
   token: null,
   isAuthenticated: false,
+  isLoading: false,
 };
 
 export const authSlice = createSlice({
   name: "auth",
   initialState,
   reducers: {
+    setLoading: (state, action: PayloadAction<boolean>) => {
+      state.isLoading = action.payload;
+    },
     setCredentials: (
       state,
       action: PayloadAction<{ user: AuthResponseDTO; token: string }>
@@ -25,6 +30,7 @@ export const authSlice = createSlice({
       state.user = action.payload.user;
       state.token = action.payload.token;
       state.isAuthenticated = true;
+      state.isLoading = false;
       setToken(action.payload.token);
     },
     updateUser: (state, action: PayloadAction<AuthResponseDTO>) => {
@@ -34,10 +40,11 @@ export const authSlice = createSlice({
       state.user = null;
       state.token = null;
       state.isAuthenticated = false;
+      state.isLoading = false;
       removeToken();
     },
   },
 });
 
-export const { setCredentials, updateUser, logout } = authSlice.actions;
+export const { setCredentials, updateUser, logout, setLoading } = authSlice.actions;
 export default authSlice.reducer;

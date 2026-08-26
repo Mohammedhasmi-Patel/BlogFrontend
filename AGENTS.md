@@ -79,6 +79,14 @@ export default function Login() {
 
 #dont use localstorage everywhere just create one localstorag.ts file inisde lib folder and use that
 
+#validation
+
+for validation we need to create saperate folder 
+rather than defining inside componennt
+
+inside validation also create feature wise folder like 
+Auth etc 
+
 #Toast(Sooner functionality)
 # Toast Utility
 
@@ -142,6 +150,24 @@ export const API_ENDPOINTS = {
 // Use API_ENDPOINTS.AUTH.LOGIN for the login API call.
 // Use API_ENDPOINTS.AUTH.REGISTER for the register API call.
 ```
+
+whenever called the service rather than passing the object like this 
+{
+  firstname:"",
+  lastname:"",
+} etc etc just hold the object value in variable & the variable name also fix 
+formData so use like below 
+
+const formData = {
+        FirstName: data.firstName,
+        LastName: data.lastName,
+        Email: data.email,
+        Password: data.password,
+        ConfirmPassword: data.confirmPassword,
+        Role: data.role,
+        Bio: data.bio || "",
+        Avatar: avatarFile,
+      }
 
 **Important:** If a backend endpoint is not known, ask me for the endpoint instead of guessing it.
 

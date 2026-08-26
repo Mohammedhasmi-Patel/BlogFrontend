@@ -1,34 +1,32 @@
-
-
 export interface LoginRequestDTO {
-    Email: string;
-    Password: string;
+  Email: string;
+  Password: string;
 }
 
 export interface RegisterRequestDTO {
-    Email: string;
-    Password: string;
-    ConfirmPassword: string;
-    FirstName: string;
-    LastName: string;
-    Role: string;
-    Avatar: File;
-    Bio: string;
-}
-export interface AuthResponseDTO {
-  Id: string;
-  Token: string;
   Email: string;
+  Password: string;
+  ConfirmPassword: string;
   FirstName: string;
   LastName: string;
-  Avatar: string;
   Role: string;
-  Bio: string;
+  Avatar?: File | null;
+  Bio?: string;
+}
+
+export interface AuthResponseDTO {
+  id: string;
+  token: string;
+  email: string;
+  firstName: string;
+  lastName: string;
+  avatar: string;
+  role: string;
+  bio: string;
 }
 
 export type LoginResponseDTO = AuthResponseDTO;
 
 export interface RegisterResponseDTO extends AuthResponseDTO {
-  CreatedAt: string;
+  createdAt?: string;
 }
-
