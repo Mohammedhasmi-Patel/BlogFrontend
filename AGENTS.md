@@ -78,4 +78,24 @@ export default function Login() {
 }
 
 #dont use localstorage everywhere just create one localstorag.ts file inisde lib folder and use that
+
+#Toast(Sooner functionality)
+# Toast Utility
+
+Create a centralized toast utility for the project.
+
+* Create one dedicated file for all toast types.
+* Include:
+
+  * Success
+  * Error
+  * Warning
+  * Info
+  * Loading
+  * Dismiss
+* Use the existing toast library already configured in the project.
+* Do not install another toast library.
+* The rest of the application should use this centralized utility instead of directly calling `toast.success()`, `toast.error()`, etc.
+* Keep it simple; no unnecessary abstraction or extra files.
+
 ```
