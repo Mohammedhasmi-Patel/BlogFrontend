@@ -46,12 +46,9 @@ For example:
 Auth/
 ```
 
-Use the following file naming convention:
+Request & Resposne file create inside existing module 
+like auth.type.ts like that dont create new file for req & response
 
-```text
-FileNameRequestDTO
-FileNameResponseDTO
-```
 
 ### Example
 

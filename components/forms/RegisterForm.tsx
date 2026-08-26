@@ -15,7 +15,7 @@ import { appToast } from "@/lib/toast";
 import { authService } from "@/services/auth.service";
 import { ApiResponse } from "@/types/Common/api.type";
 import { TabSwitcher } from "@/components/ui/tab-switcher";
-import { registerSchema, RegisterFormData } from "@/validations/auth.validation";
+import { registerSchema, RegisterFormData } from "@/validations/Auth/auth.validation";
 import { ROLES, ROLE_OPTIONS } from "@/constants/roles";
 import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import { setCredentials, setLoading } from "@/redux/slices/authSlice";

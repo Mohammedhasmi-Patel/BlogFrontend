@@ -11,7 +11,6 @@ const axiosInstance = axios.create({
     timeout: 10000,
 });
 
-
 axiosInstance.interceptors.request.use(
     (config: InternalAxiosRequestConfig) => {
         const token = storage.getToken();
