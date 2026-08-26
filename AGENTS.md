@@ -98,4 +98,66 @@ Create a centralized toast utility for the project.
 * The rest of the application should use this centralized utility instead of directly calling `toast.success()`, `toast.error()`, etc.
 * Keep it simple; no unnecessary abstraction or extra files.
 
+For API calling, we will use **services**, and for API endpoints, we will create one centralized **endpoint file**.
+
+### Rules
+
+* All API calls must be handled through **service files**.
+* Do not write API calls directly inside components/pages.
+* All API endpoint URLs must be centralized in one file.
+* Do not hardcode endpoint URLs inside service methods.
+* Create service files feature-wise, for example:
+
+  * `auth.service.ts`
+  * `blog.service.ts`
+  * `comment.service.ts`
+* Use the existing Axios configuration for API requests.
+* Keep endpoint names consistent and reusable across the application.
+* Before implementing a feature, use the backend endpoint provided for that feature.
+
+### Example
+
+```typescript
+// api-endpoints.ts
+
+export const API_ENDPOINTS = {
+  AUTH: {
+    LOGIN: "/api/auth/login",
+    REGISTER: "/api/auth/register",
+  },
+
+  BLOG: {
+    GET_ALL: "/api/blog",
+    GET_BY_ID: "/api/blog/:id",
+    CREATE: "/api/blog",
+    UPDATE: "/api/blog/:id",
+    DELETE: "/api/blog/:id",
+  },
+};
+```
+
+```typescript
+// auth.service.ts
+
+// Use API_ENDPOINTS.AUTH.LOGIN for the login API call.
+// Use API_ENDPOINTS.AUTH.REGISTER for the register API call.
+```
+
+**Important:** If a backend endpoint is not known, ask me for the endpoint instead of guessing it.
+
+if the backend response not come as frontend needed tell me that
+the backend response look like this if not then i will modify in backend.
+
+api response from backend always come like this 
+{
+  "success": false,
+  "statusCode": 500,
+  "message": "Object reference not set to an instance of an object.",
+  "data": null
+}
+
+message contain either success message or error message
+
+
+# dont use 
 ```

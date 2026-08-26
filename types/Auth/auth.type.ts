@@ -12,7 +12,7 @@ export interface RegisterRequestDTO {
     FirstName: string;
     LastName: string;
     Role: string;
-    Avatar: string;
+    Avatar: File;
     Bio: string;
 }
 export interface AuthResponseDTO {
