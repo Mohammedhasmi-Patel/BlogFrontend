@@ -53,7 +53,7 @@ export default function BookmarkCard({ bookmark }: BookmarkCardProps) {
               <div className="flex h-6 w-6 items-center justify-center rounded-full bg-muted">
                 <User className="h-3.5 w-3.5" />
               </div>
-              <span className="font-medium text-foreground truncate max-w-[140px]">
+              <span className="font-medium text-foreground truncate max-w-[110px] sm:max-w-[140px]">
                 {bookmark.authorName || "Anonymous"}
               </span>
             </div>

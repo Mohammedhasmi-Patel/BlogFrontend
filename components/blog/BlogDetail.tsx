@@ -157,7 +157,7 @@ export default function BlogDetail({ slug }: BlogDetailProps) {
             </div>
           </div>
 
-          <div className="flex items-center gap-3 text-xs">
+          <div className="flex flex-wrap items-center gap-y-2 gap-x-3 text-xs">
             <LikeButton
               blogId={blog.id}
               isLiked={isLiked}

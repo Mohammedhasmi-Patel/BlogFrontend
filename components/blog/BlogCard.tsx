@@ -70,7 +70,7 @@ export default function BlogCard({ blog }: BlogCardProps) {
                   <User className="h-3.5 w-3.5" />
                 </div>
               )}
-              <span className="font-medium text-foreground">
+              <span className="font-medium text-foreground truncate max-w-[110px] sm:max-w-[140px]">
                 {blog.authorName || "Anonymous"}
               </span>
             </div>
