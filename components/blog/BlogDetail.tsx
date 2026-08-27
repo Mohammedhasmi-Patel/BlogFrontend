@@ -10,6 +10,7 @@ import { appToast } from "@/lib/toast";
 import MarkdownRenderer from "@/components/blog/MarkdownRenderer";
 import CommentForm from "@/components/comment/CommentForm";
 import CommentList from "@/components/comment/CommentList";
+import LikeButton from "@/components/blog/LikeButton";
 
 interface BlogDetailProps {
   slug: string;
@@ -18,6 +19,8 @@ interface BlogDetailProps {
 export default function BlogDetail({ slug }: BlogDetailProps) {
   const [blog, setBlog] = useState<BlogResponseDTO | null>(null);
   const [comments, setComments] = useState<BlogCommentResponseDTO[]>([]);
+  const [likeCount, setLikeCount] = useState<number>(0);
+  const [isLiked, setIsLiked] = useState<boolean>(false);
   const [isLoading, setIsLoading] = useState(true);
 
   const loadBlog = useCallback(async () => {
@@ -27,6 +30,8 @@ export default function BlogDetail({ slug }: BlogDetailProps) {
       if (res.success && res.data) {
         setBlog(res.data);
         setComments(res.data.comments || []);
+        setLikeCount(res.data.likeCount || 0);
+        setIsLiked(res.data.isLiked ?? res.data.isLike ?? false);
       } else {
         appToast.error(res.message || "Failed to load blog.");
       }
@@ -43,6 +48,11 @@ export default function BlogDetail({ slug }: BlogDetailProps) {
       loadBlog();
     }
   }, [slug, loadBlog]);
+
+  const handleLikeChange = (newIsLiked: boolean, newCount: number) => {
+    setIsLiked(newIsLiked);
+    setLikeCount(newCount);
+  };
 
   const handleCommentAdded = (newComment: BlogCommentResponseDTO) => {
     setComments((prev) => [newComment, ...prev]);
@@ -151,7 +161,14 @@ export default function BlogDetail({ slug }: BlogDetailProps) {
             </div>
           </div>
 
-          <div className="flex items-center gap-4 text-xs">
+          <div className="flex items-center gap-3 text-xs">
+            <LikeButton
+              blogId={blog.id}
+              isLiked={isLiked}
+              likeCount={likeCount}
+              onLikeChange={handleLikeChange}
+              size="sm"
+            />
             <span className="flex items-center gap-1">
               <Clock className="h-3.5 w-3.5" />
               {blog.readingTimeMinutes || 1} min read
@@ -182,7 +199,20 @@ export default function BlogDetail({ slug }: BlogDetailProps) {
         <MarkdownRenderer content={blog.content} />
       </div>
 
-      <div className="pt-8 border-t border-border space-y-6">
+      <div className="flex items-center justify-between py-4 border-y border-border">
+        <div className="flex items-center gap-2">
+          <span className="text-sm font-medium text-foreground">Enjoyed this article?</span>
+          <LikeButton
+            blogId={blog.id}
+            isLiked={isLiked}
+            likeCount={likeCount}
+            onLikeChange={handleLikeChange}
+            size="default"
+          />
+        </div>
+      </div>
+
+      <div className="pt-4 space-y-6">
         <div className="flex items-center justify-between">
           <h2 className="text-xl font-bold flex items-center gap-2">
             <MessageSquare className="h-5 w-5 text-primary" />

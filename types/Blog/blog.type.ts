@@ -40,12 +40,17 @@ export interface BlogResponseDTO {
   readingTimeMinutes: number;
   authorId: string;
   authorName?: string | null;
+  likeCount?: number;
+  isLike?: boolean;
   authorAvatar?: string | null;
   coverImage?: string | null;
   publishedAt?: string | null;
   createdAt: string;
+  isLiked?: boolean;
   categories: BlogCategoryResponseDTO[];
   comments: BlogCommentResponseDTO[];
 }
+
+export * from "@/types/Like/like.type";
 
 export type PaginatedBlogsResponseDTO = PaginationResult<BlogResponseDTO>;

@@ -13,6 +13,10 @@ export const API_ENDPOINTS = {
     UPDATE: "/api/comments/{commentId}",
     DELETE: "/api/comments/{commentId}",
   },
+  LIKE: {
+    CREATE: "/api/likes",
+    REMOVE: "/api/likes/{blogId}",
+  },
   DROPDOWN: {
     AUTHOR: "/api/dropdown/author",
     CATEGORY: "/api/dropdown/category",

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Calendar, Clock, MessageSquare, User } from "lucide-react";
+import { Calendar, Clock, Heart, MessageSquare, User } from "lucide-react";
 import { BlogResponseDTO } from "@/types/Blog/blog.type";
 
 interface BlogCardProps {
@@ -76,6 +76,16 @@ export default function BlogCard({ blog }: BlogCardProps) {
             </div>
 
             <div className="flex items-center gap-3">
+              <span className="flex items-center gap-1">
+                <Heart
+                  className={`h-3.5 w-3.5 ${
+                    (blog.isLiked ?? blog.isLike)
+                      ? "fill-rose-500 text-rose-500"
+                      : "stroke-current text-muted-foreground"
+                  }`}
+                />
+                {blog.likeCount || 0}
+              </span>
               <span className="flex items-center gap-1">
                 <Clock className="h-3.5 w-3.5" />
                 {blog.readingTimeMinutes || 1} min
