@@ -11,6 +11,7 @@ import MarkdownRenderer from "@/components/blog/MarkdownRenderer";
 import CommentForm from "@/components/comment/CommentForm";
 import CommentList from "@/components/comment/CommentList";
 import LikeButton from "@/components/blog/LikeButton";
+import BookmarkButton from "@/components/blog/BookmarkButton";
 import BlogDetailSkeleton from "@/components/blog/BlogDetailSkeleton";
 
 interface BlogDetailProps {
@@ -22,6 +23,7 @@ export default function BlogDetail({ slug }: BlogDetailProps) {
   const [comments, setComments] = useState<BlogCommentResponseDTO[]>([]);
   const [likeCount, setLikeCount] = useState<number>(0);
   const [isLiked, setIsLiked] = useState<boolean>(false);
+  const [isBookmarked, setIsBookmarked] = useState<boolean>(false);
   const [isLoading, setIsLoading] = useState(true);
 
   const loadBlog = useCallback(async () => {
@@ -33,6 +35,7 @@ export default function BlogDetail({ slug }: BlogDetailProps) {
         setComments(res.data.comments || []);
         setLikeCount(res.data.likeCount || 0);
         setIsLiked(res.data.isLiked ?? res.data.isLike ?? false);
+        setIsBookmarked(res.data.isBookmarked ?? false);
       } else {
         appToast.error(res.message || "Failed to load blog.");
       }
@@ -132,7 +135,6 @@ export default function BlogDetail({ slug }: BlogDetailProps) {
           </p>
         )}
 
-        {/* Author & Meta row */}
         <div className="flex flex-wrap items-center justify-between gap-4 py-4 border-y border-border text-xs text-muted-foreground">
           <div className="flex items-center gap-3">
             {blog.authorAvatar ? (
@@ -163,6 +165,12 @@ export default function BlogDetail({ slug }: BlogDetailProps) {
               isLiked={isLiked}
               likeCount={likeCount}
               onLikeChange={handleLikeChange}
+              size="sm"
+            />
+            <BookmarkButton
+              blogId={blog.id}
+              isBookmarked={isBookmarked}
+              onBookmarkChange={setIsBookmarked}
               size="sm"
             />
             <span className="flex items-center gap-1">
@@ -206,6 +214,13 @@ export default function BlogDetail({ slug }: BlogDetailProps) {
             size="default"
           />
         </div>
+        <BookmarkButton
+          blogId={blog.id}
+          isBookmarked={isBookmarked}
+          onBookmarkChange={setIsBookmarked}
+          size="default"
+          showLabel
+        />
       </div>
 
       <div className="pt-4 space-y-6">

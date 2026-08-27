@@ -79,6 +79,14 @@ export default function BookmarkList() {
     fetchBookmarks(currentPage);
   }, [fetchBookmarks, currentPage]);
 
+  const handleBookmarkRemoved = useCallback((removedBlogId: string) => {
+    setBookmarks((prev) => prev.filter((b) => b.id !== removedBlogId));
+    setPaginationInfo((prev) => ({
+      ...prev,
+      totalCount: Math.max(0, prev.totalCount - 1),
+    }));
+  }, []);
+
   const handlePageChange = useCallback((newPage: number) => {
     setCurrentPage(newPage);
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -136,7 +144,11 @@ export default function BookmarkList() {
         <>
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {bookmarks.map((bookmark) => (
-              <BookmarkCard key={bookmark.id} bookmark={bookmark} />
+              <BookmarkCard
+                key={bookmark.id}
+                bookmark={bookmark}
+                onRemove={handleBookmarkRemoved}
+              />
             ))}
           </div>
 

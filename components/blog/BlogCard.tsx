@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Calendar, Clock, Heart, MessageSquare, User } from "lucide-react";
 import { BlogResponseDTO } from "@/types/Blog/blog.type";
+import BookmarkButton from "@/components/blog/BookmarkButton";
 
 interface BlogCardProps {
   blog: BlogResponseDTO;
@@ -17,7 +18,17 @@ export default function BlogCard({ blog }: BlogCardProps) {
   );
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-xl border border-border bg-card transition-all duration-200 hover:shadow-md">
+    <article className="group relative flex flex-col overflow-hidden rounded-xl border border-border bg-card transition-all duration-200 hover:shadow-md">
+      <div className="absolute top-3 right-3 z-10">
+        <BookmarkButton
+          blogId={blog.id}
+          initialIsBookmarked={blog.isBookmarked}
+          size="icon"
+          variant="secondary"
+          className="h-8 w-8 rounded-full bg-background/85 backdrop-blur-md shadow-xs hover:bg-background"
+        />
+      </div>
+
       {blog.coverImage && (
         <Link href={`/blogs/${blog.slug}`} className="relative aspect-video w-full overflow-hidden bg-muted block">
           <img

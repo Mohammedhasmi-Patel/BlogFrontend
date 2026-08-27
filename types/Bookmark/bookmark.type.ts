@@ -1,5 +1,9 @@
 import { PaginationResult } from "@/types/Common/api.type";
 
+export interface CreateBookmarkRequestDTO {
+  blogId: string;
+}
+
 export interface GetBookmarkRequestDTO {
   pageNumber?: number;
   pageSize?: number;
