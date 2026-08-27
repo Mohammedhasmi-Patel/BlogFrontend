@@ -184,5 +184,7 @@ message contain either success message or error message.
 make sure there is very less code availabe inside page.tsx use component 
 
 while deleting something make sure that dont use alert use shadcn dialogue which is good option.
+
+while implementing the any features please dont add comments & make sure only add when the code is complex
 # dont use 
 ```

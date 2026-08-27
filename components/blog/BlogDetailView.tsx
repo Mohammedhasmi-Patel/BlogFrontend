@@ -1,5 +1,6 @@
 "use client";
 
+import Navbar from "@/components/layout/Navbar";
 import BlogDetail from "@/components/blog/BlogDetail";
 
 interface BlogDetailViewProps {
@@ -9,6 +10,8 @@ interface BlogDetailViewProps {
 export default function BlogDetailView({ slug }: BlogDetailViewProps) {
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col">
+      <Navbar />
+
       <main className="flex-1 mx-auto w-full max-w-5xl px-4 py-8 sm:px-6">
         <BlogDetail slug={slug} />
       </main>

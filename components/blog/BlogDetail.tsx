@@ -11,6 +11,7 @@ import MarkdownRenderer from "@/components/blog/MarkdownRenderer";
 import CommentForm from "@/components/comment/CommentForm";
 import CommentList from "@/components/comment/CommentList";
 import LikeButton from "@/components/blog/LikeButton";
+import BlogDetailSkeleton from "@/components/blog/BlogDetailSkeleton";
 
 interface BlogDetailProps {
   slug: string;
@@ -69,12 +70,7 @@ export default function BlogDetail({ slug }: BlogDetailProps) {
   };
 
   if (isLoading) {
-    return (
-      <div className="flex min-h-[400px] flex-col items-center justify-center gap-3">
-        <Loader2 className="h-8 w-8 animate-spin text-primary" />
-        <p className="text-sm text-muted-foreground">Loading article...</p>
-      </div>
-    );
+    return <BlogDetailSkeleton />;
   }
 
   if (!blog) {

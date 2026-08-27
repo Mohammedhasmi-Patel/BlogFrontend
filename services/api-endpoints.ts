@@ -17,6 +17,9 @@ export const API_ENDPOINTS = {
     CREATE: "/api/likes",
     REMOVE: "/api/likes/{blogId}",
   },
+  BOOKMARK: {
+    GET_ALL: "/api/bookmarks",
+  },
   DROPDOWN: {
     AUTHOR: "/api/dropdown/author",
     CATEGORY: "/api/dropdown/category",

@@ -5,6 +5,7 @@ import { Loader2, BookOpen } from "lucide-react";
 import { blogService } from "@/services/blog.service";
 import { BlogResponseDTO, GetBlogsRequestDTO } from "@/types/Blog/blog.type";
 import BlogCard from "@/components/blog/BlogCard";
+import BlogCardSkeleton from "@/components/blog/BlogCardSkeleton";
 import BlogFilters from "@/components/blog/BlogFilters";
 import BlogPagination from "@/components/blog/BlogPagination";
 import { appToast } from "@/lib/toast";
@@ -101,9 +102,10 @@ export default function BlogList() {
       />
 
       {isLoading ? (
-        <div className="flex min-h-[300px] flex-col items-center justify-center gap-3">
-          <Loader2 className="h-8 w-8 animate-spin text-primary" />
-          <p className="text-sm text-muted-foreground">Loading blogs...</p>
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {Array.from({ length: 6 }).map((_, index) => (
+            <BlogCardSkeleton key={index} />
+          ))}
         </div>
       ) : blogs.length === 0 ? (
         <div className="flex min-h-[300px] flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-border p-8 text-center">

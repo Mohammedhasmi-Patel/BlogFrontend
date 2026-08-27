@@ -47,10 +47,11 @@ export interface BlogResponseDTO {
   publishedAt?: string | null;
   createdAt: string;
   isLiked?: boolean;
+  isBookmarked?: boolean;
   categories: BlogCategoryResponseDTO[];
   comments: BlogCommentResponseDTO[];
 }
 
-export * from "@/types/Like/like.type";
+
 
 export type PaginatedBlogsResponseDTO = PaginationResult<BlogResponseDTO>;
