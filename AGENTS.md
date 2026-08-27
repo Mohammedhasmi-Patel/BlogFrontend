@@ -179,8 +179,10 @@ api response from backend always come like this
   "data": null
 }
 
-message contain either success message or error message
+message contain either success message or error message.
 
+make sure there is very less code availabe inside page.tsx use component 
 
+while deleting something make sure that dont use alert use shadcn dialogue which is good option.
 # dont use 
 ```

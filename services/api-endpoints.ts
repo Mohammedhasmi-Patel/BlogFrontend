@@ -3,4 +3,18 @@ export const API_ENDPOINTS = {
     LOGIN: "/api/auth/login",
     REGISTER: "/api/auth/register",
   },
+  BLOG: {
+    GET_ALL: "/api/user/blogs",
+    GET_BY_SLUG: "/api/user/blogs/{slug}",
+    CREATE: "/api/admin/blogs",
+  },
+  COMMENT: {
+    CREATE: "/api/comments",
+    UPDATE: "/api/comments/{commentId}",
+    DELETE: "/api/comments/{commentId}",
+  },
+  DROPDOWN: {
+    AUTHOR: "/api/dropdown/author",
+    CATEGORY: "/api/dropdown/category",
+  },
 };
