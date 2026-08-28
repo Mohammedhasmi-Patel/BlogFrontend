@@ -12,10 +12,12 @@ import {
   User as UserIcon,
   BookOpen,
   Compass,
+  Layers,
   Menu,
   X,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { ROLES } from "@/constants/roles";
 import {
   Dialog,
   DialogContent,
@@ -32,10 +34,13 @@ export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isLogoutDialogOpen, setIsLogoutDialogOpen] = useState(false);
 
+  const isAuthor = isAuthenticated && user?.role === ROLES.AUTHOR;
+
   const navLinks = [
     { name: "Home", href: "/", icon: Compass },
     { name: "Articles", href: "/blogs", icon: BookOpen },
     ...(isAuthenticated ? [{ name: "Bookmarks", href: "/bookmarks", icon: Bookmark }] : []),
+    ...(isAuthor ? [{ name: "Categories", href: "/author/categories", icon: Layers }] : []),
   ];
 
   return (

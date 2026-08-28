@@ -33,4 +33,11 @@ export const API_ENDPOINTS = {
     CREATE: "/api/follows",
     DELETE: "/api/follows/{authorId}",
   },
+  CATEGORY: {
+    GET_ALL: "/api/categories",
+    GET_BY_ID: "/api/categories/{id}",
+    CREATE: "/api/categories",
+    UPDATE: "/api/categories/{id}",
+    DELETE: "/api/categories/{id}",
+  },
 };
