@@ -65,6 +65,17 @@ export interface CreateBlogRequestDTO {
   categoryIds: string[];
 }
 
+export interface UpdateBlogRequestDTO {
+  id: string;
+  title: string;
+  content: string;
+  summary?: string | null;
+  status: string;
+  seoJson?: string | null;
+  coverImage?: File | null;
+  categoryIds: string[];
+}
+
 export interface UploadBlogImageResponseDTO {
   fileUrl: string;
   fullUrl: string | null;

@@ -46,3 +46,5 @@ export const createBlogSchema = z.object({
 });
 
 export type CreateBlogFormData = z.infer<typeof createBlogSchema>;
+export const updateBlogSchema = createBlogSchema;
+export type UpdateBlogFormData = z.infer<typeof updateBlogSchema>;

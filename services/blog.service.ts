@@ -5,6 +5,7 @@ import {
   CreateBlogRequestDTO,
   GetBlogsRequestDTO,
   PaginatedBlogsResponseDTO,
+  UpdateBlogRequestDTO,
   UploadBlogImageResponseDTO,
 } from "@/types/Blog/blog.type";
 import { ApiResponse } from "@/types/Common/api.type";
@@ -76,6 +77,50 @@ export const blogService = {
         "Content-Type": "multipart/form-data",
       },
     });
+    return response.data;
+  },
+
+  update: async (
+    id: string,
+    data: UpdateBlogRequestDTO
+  ): Promise<ApiResponse<BlogResponseDTO>> => {
+    const formData = new FormData();
+    formData.append("Id", id);
+    formData.append("Title", data.title);
+    formData.append("Content", data.content);
+    formData.append("Status", data.status);
+
+    if (data.summary) {
+      formData.append("Summary", data.summary);
+    }
+    if (data.seoJson) {
+      formData.append("SeoJson", data.seoJson);
+    }
+    if (data.coverImage) {
+      formData.append("CoverImage", data.coverImage);
+    }
+    if (data.categoryIds && data.categoryIds.length > 0) {
+      data.categoryIds.forEach((catId) => {
+        formData.append("CategoryIds", catId);
+      });
+    }
+
+    const url = API_ENDPOINTS.BLOG.UPDATE.replace("{id}", id).replace(":id", id);
+    const response = await axiosInstance.put<ApiResponse<BlogResponseDTO>>(
+      url,
+      formData,
+      {
+        headers: {
+          "Content-Type": "multipart/form-data",
+        },
+      }
+    );
+    return response.data;
+  },
+
+  delete: async (id: string): Promise<ApiResponse<unknown>> => {
+    const url = API_ENDPOINTS.BLOG.DELETE.replace("{id}", id).replace(":id", id);
+    const response = await axiosInstance.delete<ApiResponse<unknown>>(url);
     return response.data;
   },
 };

@@ -14,11 +14,13 @@ const BlockNoteEditor = dynamic(
 );
 
 interface BlogContentEditorProps {
+  initialContent?: string;
   onChange: (content: string) => void;
   error?: string;
 }
 
 export default function BlogContentEditor({
+  initialContent,
   onChange,
   error,
 }: BlogContentEditorProps) {
@@ -27,7 +29,7 @@ export default function BlogContentEditor({
       <Label className="text-sm font-semibold">
         Article Content <span className="text-destructive">*</span>
       </Label>
-      <BlockNoteEditor onChange={onChange} />
+      <BlockNoteEditor initialContent={initialContent} onChange={onChange} />
       {error && <p className="text-xs text-destructive">{error}</p>}
     </div>
   );
