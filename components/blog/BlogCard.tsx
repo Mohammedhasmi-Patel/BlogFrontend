@@ -69,22 +69,44 @@ export default function BlogCard({ blog }: BlogCardProps) {
 
         <div className="space-y-3 pt-2 border-t border-border/60">
           <div className="flex items-center justify-between text-xs text-muted-foreground">
-            <div className="flex items-center gap-2">
-              {blog.authorAvatar ? (
-                <img
-                  src={blog.authorAvatar}
-                  alt={blog.authorName || "Author"}
-                  className="h-6 w-6 rounded-full object-cover"
-                />
-              ) : (
-                <div className="flex h-6 w-6 items-center justify-center rounded-full bg-muted">
-                  <User className="h-3.5 w-3.5" />
-                </div>
-              )}
-              <span className="font-medium text-foreground truncate max-w-[110px] sm:max-w-[140px]">
-                {blog.authorName || "Anonymous"}
-              </span>
-            </div>
+            {blog.authorId ? (
+              <Link
+                href={`/authors/${blog.authorId}`}
+                className="flex items-center gap-2 group/author hover:opacity-90 transition-opacity"
+              >
+                {blog.authorAvatar ? (
+                  <img
+                    src={blog.authorAvatar}
+                    alt={blog.authorName || "Author"}
+                    className="h-6 w-6 rounded-full object-cover"
+                  />
+                ) : (
+                  <div className="flex h-6 w-6 items-center justify-center rounded-full bg-muted">
+                    <User className="h-3.5 w-3.5" />
+                  </div>
+                )}
+                <span className="font-medium text-foreground truncate max-w-[110px] sm:max-w-[140px] group-hover/author:text-primary transition-colors">
+                  {blog.authorName || "Anonymous"}
+                </span>
+              </Link>
+            ) : (
+              <div className="flex items-center gap-2">
+                {blog.authorAvatar ? (
+                  <img
+                    src={blog.authorAvatar}
+                    alt={blog.authorName || "Author"}
+                    className="h-6 w-6 rounded-full object-cover"
+                  />
+                ) : (
+                  <div className="flex h-6 w-6 items-center justify-center rounded-full bg-muted">
+                    <User className="h-3.5 w-3.5" />
+                  </div>
+                )}
+                <span className="font-medium text-foreground truncate max-w-[110px] sm:max-w-[140px]">
+                  {blog.authorName || "Anonymous"}
+                </span>
+              </div>
+            )}
 
             <div className="flex items-center gap-3">
               <span className="flex items-center gap-1">

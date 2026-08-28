@@ -26,4 +26,11 @@ export const API_ENDPOINTS = {
     AUTHOR: "/api/dropdown/author",
     CATEGORY: "/api/dropdown/category",
   },
+  AUTHOR: {
+    GET_PROFILE: "/api/users/authors",
+  },
+  FOLLOW: {
+    CREATE: "/api/follows",
+    DELETE: "/api/follows/{authorId}",
+  },
 };

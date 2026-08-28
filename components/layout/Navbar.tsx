@@ -16,12 +16,21 @@ import {
   X,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 
 export default function Navbar() {
   const pathname = usePathname();
   const dispatch = useAppDispatch();
   const { user, isAuthenticated } = useAppSelector((state) => state.auth);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isLogoutDialogOpen, setIsLogoutDialogOpen] = useState(false);
 
   const navLinks = [
     { name: "Home", href: "/", icon: Compass },
@@ -95,7 +104,7 @@ export default function Navbar() {
               <Button
                 variant="ghost"
                 size="sm"
-                onClick={() => dispatch(logout())}
+                onClick={() => setIsLogoutDialogOpen(true)}
                 className="flex items-center gap-1.5 text-muted-foreground hover:text-destructive hover:bg-destructive/10 cursor-pointer h-9 px-3"
               >
                 <LogOut className="h-4 w-4" />
@@ -186,10 +195,7 @@ export default function Navbar() {
                 <Button
                   variant="outline"
                   size="sm"
-                  onClick={() => {
-                    dispatch(logout());
-                    setMobileMenuOpen(false);
-                  }}
+                  onClick={() => setIsLogoutDialogOpen(true)}
                   className="w-full flex items-center justify-center gap-2 text-destructive hover:bg-destructive/10 cursor-pointer"
                 >
                   <LogOut className="h-4 w-4" />
@@ -213,6 +219,39 @@ export default function Navbar() {
           </div>
         </div>
       )}
+
+      <Dialog open={isLogoutDialogOpen} onOpenChange={setIsLogoutDialogOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Log Out</DialogTitle>
+            <DialogDescription>
+              Are you sure you want to log out of your account?
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => setIsLogoutDialogOpen(false)}
+              className="cursor-pointer"
+            >
+              Cancel
+            </Button>
+            <Button
+              variant="destructive"
+              size="sm"
+              onClick={() => {
+                dispatch(logout());
+                setIsLogoutDialogOpen(false);
+                setMobileMenuOpen(false);
+              }}
+              className="cursor-pointer"
+            >
+              Log Out
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </header>
   );
 }

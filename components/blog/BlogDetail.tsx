@@ -13,6 +13,9 @@ import CommentList from "@/components/comment/CommentList";
 import LikeButton from "@/components/blog/LikeButton";
 import BookmarkButton from "@/components/blog/BookmarkButton";
 import BlogDetailSkeleton from "@/components/blog/BlogDetailSkeleton";
+import AuthorProfileCard from "@/components/author/AuthorProfileCard";
+import { authorService } from "@/services/author.service";
+import { AuthorPublicProfileResponseDTO } from "@/types/Author/author.type";
 
 interface BlogDetailProps {
   slug: string;
@@ -20,6 +23,7 @@ interface BlogDetailProps {
 
 export default function BlogDetail({ slug }: BlogDetailProps) {
   const [blog, setBlog] = useState<BlogResponseDTO | null>(null);
+  const [authorProfile, setAuthorProfile] = useState<AuthorPublicProfileResponseDTO | null>(null);
   const [comments, setComments] = useState<BlogCommentResponseDTO[]>([]);
   const [likeCount, setLikeCount] = useState<number>(0);
   const [isLiked, setIsLiked] = useState<boolean>(false);
@@ -36,6 +40,17 @@ export default function BlogDetail({ slug }: BlogDetailProps) {
         setLikeCount(res.data.likeCount || 0);
         setIsLiked(res.data.isLiked ?? res.data.isLike ?? false);
         setIsBookmarked(res.data.isBookmarked ?? false);
+
+        if (res.data.authorId) {
+          authorService
+            .getPublicProfile({ authorId: res.data.authorId })
+            .then((authorRes) => {
+              if (authorRes.success && authorRes.data) {
+                setAuthorProfile(authorRes.data);
+              }
+            })
+            .catch(() => {});
+        }
       } else {
         appToast.error(res.message || "Failed to load blog.");
       }
@@ -136,28 +151,56 @@ export default function BlogDetail({ slug }: BlogDetailProps) {
         )}
 
         <div className="flex flex-wrap items-center justify-between gap-4 py-4 border-y border-border text-xs text-muted-foreground">
-          <div className="flex items-center gap-3">
-            {blog.authorAvatar ? (
-              <img
-                src={blog.authorAvatar}
-                alt={blog.authorName || "Author"}
-                className="h-10 w-10 rounded-full object-cover border border-border"
-              />
-            ) : (
-              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-muted">
-                <User className="h-5 w-5" />
+          {blog.authorId ? (
+            <Link
+              href={`/authors/${blog.authorId}`}
+              className="flex items-center gap-3 group hover:opacity-90 transition-opacity"
+            >
+              {blog.authorAvatar ? (
+                <img
+                  src={blog.authorAvatar}
+                  alt={blog.authorName || "Author"}
+                  className="h-10 w-10 rounded-full object-cover border border-border"
+                />
+              ) : (
+                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-muted">
+                  <User className="h-5 w-5" />
+                </div>
+              )}
+              <div>
+                <p className="font-semibold text-sm text-foreground group-hover:text-primary transition-colors">
+                  {blog.authorName || "Anonymous Author"}
+                </p>
+                <div className="flex items-center gap-2 text-muted-foreground">
+                  <Calendar className="h-3 w-3" />
+                  <span>{formattedDate}</span>
+                </div>
               </div>
-            )}
-            <div>
-              <p className="font-semibold text-sm text-foreground">
-                {blog.authorName || "Anonymous Author"}
-              </p>
-              <div className="flex items-center gap-2 text-muted-foreground">
-                <Calendar className="h-3 w-3" />
-                <span>{formattedDate}</span>
+            </Link>
+          ) : (
+            <div className="flex items-center gap-3">
+              {blog.authorAvatar ? (
+                <img
+                  src={blog.authorAvatar}
+                  alt={blog.authorName || "Author"}
+                  className="h-10 w-10 rounded-full object-cover border border-border"
+                />
+              ) : (
+                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-muted">
+                  <User className="h-5 w-5" />
+                </div>
+              )}
+              <div>
+                <p className="font-semibold text-sm text-foreground">
+                  {blog.authorName || "Anonymous Author"}
+                </p>
+                <div className="flex items-center gap-2 text-muted-foreground">
+                  <Calendar className="h-3 w-3" />
+                  <span>{formattedDate}</span>
+                </div>
               </div>
             </div>
-          </div>
+          )}
 
           <div className="flex flex-wrap items-center gap-y-2 gap-x-3 text-xs">
             <LikeButton
@@ -222,6 +265,12 @@ export default function BlogDetail({ slug }: BlogDetailProps) {
           showLabel
         />
       </div>
+
+      {authorProfile && (
+        <div className="pt-2">
+          <AuthorProfileCard author={authorProfile} isCompact />
+        </div>
+      )}
 
       <div className="pt-4 space-y-6">
         <div className="flex items-center justify-between">
