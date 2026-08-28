@@ -43,7 +43,64 @@ export default function AuthorProfileCard({
     user?.id && author?.id && user.id.toLowerCase() === author.id.toLowerCase()
   );
 
-  const handleFollowToggle = async () => {
+  const handleFollow = async () => {
+    setIsPending(true);
+    try {
+      const formData = {
+        authorId: author.id,
+      };
+      const res = await followService.follow(formData);
+      if (res.success || res.statusCode === 200 || res.statusCode === 201) {
+        setIsFollowing(true);
+        setFollowersCount(
+          res.data?.totalFollowers !== undefined
+            ? res.data.totalFollowers
+            : followersCount + 1
+        );
+        appToast.success(res.message || "User followed successfully.");
+      } else {
+        appToast.error(res.message || "Failed to follow author.");
+      }
+    } catch (err) {
+      const error = err as AxiosError<ApiResponse>;
+      const errorMessage =
+        error.response?.data?.message ||
+        error.message ||
+        "An error occurred while following author.";
+      appToast.error(errorMessage);
+    } finally {
+      setIsPending(false);
+    }
+  };
+
+  const handleUnfollow = async () => {
+    setIsPending(true);
+    try {
+      const res = await followService.unfollow(author.id);
+      if (res.success || res.statusCode === 200) {
+        setIsFollowing(false);
+        setFollowersCount(
+          res.data?.totalFollowers !== undefined
+            ? res.data.totalFollowers
+            : Math.max(0, followersCount - 1)
+        );
+        appToast.success(res.message || "User unfollowed successfully.");
+      } else {
+        appToast.error(res.message || "Failed to unfollow author.");
+      }
+    } catch (err) {
+      const error = err as AxiosError<ApiResponse>;
+      const errorMessage =
+        error.response?.data?.message ||
+        error.message ||
+        "An error occurred while unfollowing author.";
+      appToast.error(errorMessage);
+    } finally {
+      setIsPending(false);
+    }
+  };
+
+  const handleFollowToggle = () => {
     if (!isAuthenticated) {
       appToast.warning("Please sign in to follow authors.");
       router.push("/login");
@@ -52,59 +109,10 @@ export default function AuthorProfileCard({
 
     if (isPending || isSelf) return;
 
-    setIsPending(true);
-
     if (isFollowing) {
-      try {
-        const res = await followService.unfollow(author.id);
-        if (res.success || res.statusCode === 200) {
-          setIsFollowing(false);
-          setFollowersCount(
-            res.data?.totalFollowers !== undefined
-              ? res.data.totalFollowers
-              : Math.max(0, followersCount - 1)
-          );
-          appToast.success(res.message || "User unfollowed successfully.");
-        } else {
-          appToast.error(res.message || "Failed to unfollow author.");
-        }
-      } catch (err) {
-        const error = err as AxiosError<ApiResponse>;
-        const errorMessage =
-          error.response?.data?.message ||
-          error.message ||
-          "An error occurred while unfollowing author.";
-        appToast.error(errorMessage);
-      } finally {
-        setIsPending(false);
-      }
+      handleUnfollow();
     } else {
-      try {
-        const formData = {
-          authorId: author.id,
-        };
-        const res = await followService.follow(formData);
-        if (res.success || res.statusCode === 200 || res.statusCode === 201) {
-          setIsFollowing(true);
-          setFollowersCount(
-            res.data?.totalFollowers !== undefined
-              ? res.data.totalFollowers
-              : followersCount + 1
-          );
-          appToast.success(res.message || "User followed successfully.");
-        } else {
-          appToast.error(res.message || "Failed to follow author.");
-        }
-      } catch (err) {
-        const error = err as AxiosError<ApiResponse>;
-        const errorMessage =
-          error.response?.data?.message ||
-          error.message ||
-          "An error occurred while following author.";
-        appToast.error(errorMessage);
-      } finally {
-        setIsPending(false);
-      }
+      handleFollow();
     }
   };
 
