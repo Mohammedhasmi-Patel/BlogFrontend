@@ -2,10 +2,7 @@
 
 import React, { useCallback, useEffect, useState } from "react";
 import { categoryService } from "@/services/category.service";
-import {
-  CategoryResponseDTO,
-  PaginatedCategoriesResponseDTO,
-} from "@/types/Category/category.type";
+import { CategoryResponseDTO, PaginatedCategoriesResponseDTO } from "@/types/Category/category.type";
 import CategoryTable from "@/components/category/CategoryTable";
 import CategoryFormDialog from "@/components/category/CategoryFormDialog";
 import CategoryDeleteDialog from "@/components/category/CategoryDeleteDialog";
@@ -30,13 +27,11 @@ export default function CategoryManagement() {
   const [debouncedSearch, setDebouncedSearch] = useState("");
 
   const [isDialogOpen, setIsDialogOpen] = useState(false);
-  const [selectedCategory, setSelectedCategory] =
-    useState<CategoryResponseDTO | null>(null);
+  const [selectedCategory, setSelectedCategory] = useState<CategoryResponseDTO | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
-  const [categoryToDelete, setCategoryToDelete] =
-    useState<CategoryResponseDTO | null>(null);
+  const [categoryToDelete, setCategoryToDelete] = useState<CategoryResponseDTO | null>(null);
   const [isDeleting, setIsDeleting] = useState(false);
 
   useEffect(() => {
@@ -50,113 +45,69 @@ export default function CategoryManagement() {
   const loadCategories = useCallback(async () => {
     try {
       setIsLoading(true);
-      const response = await categoryService.getAll({
-        pageNumber: page,
-        pageSize: 10,
-        search: debouncedSearch || undefined,
-      });
-
-      if (response.success && response.data) {
-        setCategoryData(response.data);
-      }
-    } catch (error: unknown) {
-      const err = error as { response?: { data?: { message?: string } }; message?: string };
-      toast.error(err.response?.data?.message || "Failed to load categories.");
+      const res = await categoryService.getAll({ pageNumber: page, pageSize: 10, search: debouncedSearch || undefined });
+      if (res.success && res.data) setCategoryData(res.data);
+    } catch (err: unknown) {
+      const e = err as { response?: { data?: { message?: string } } };
+      toast.error(e.response?.data?.message || "Failed to load categories.");
     } finally {
       setIsLoading(false);
     }
   }, [page, debouncedSearch]);
 
-  useEffect(() => {
-    loadCategories();
-  }, [loadCategories]);
-
-  const handleCreateOpen = () => {
-    setSelectedCategory(null);
-    setIsDialogOpen(true);
-  };
-
-  const handleEditOpen = (category: CategoryResponseDTO) => {
-    setSelectedCategory(category);
-    setIsDialogOpen(true);
-  };
-
-  const handleDeleteOpen = (category: CategoryResponseDTO) => {
-    setCategoryToDelete(category);
-    setIsDeleteDialogOpen(true);
-  };
+  useEffect(() => { loadCategories(); }, [loadCategories]);
 
   const handleConfirmDelete = async () => {
     if (!categoryToDelete) return;
     try {
       setIsDeleting(true);
-      const response = await categoryService.delete(categoryToDelete.id);
-      if (response.success) {
-        toast.success(response.message || "Category deleted successfully.");
+      const res = await categoryService.delete(categoryToDelete.id);
+      if (res.success) {
+        toast.success(res.message || "Category deleted successfully.");
         setIsDeleteDialogOpen(false);
         setCategoryToDelete(null);
         loadCategories();
       }
-    } catch (error: unknown) {
-      const err = error as { response?: { data?: { message?: string } }; message?: string };
-      toast.error(err.response?.data?.message || "Failed to delete category.");
+    } catch (err: unknown) {
+      const e = err as { response?: { data?: { message?: string } } };
+      toast.error(e.response?.data?.message || "Failed to delete category.");
     } finally {
       setIsDeleting(false);
     }
   };
 
-  const handleCreateCategory = async (data: {
-    name: string;
-    description?: string | null;
-    icon?: File | null;
-  }) => {
+  const handleCreateCategory = async (data: { name: string; description?: string | null; icon?: File | null }) => {
     try {
       setIsSubmitting(true);
-      const formData = {
-        name: data.name,
-        description: data.description,
-        icon: data.icon,
-      };
-      const response = await categoryService.create(formData);
-      if (response.success) {
-        toast.success(response.message || "Category created successfully.");
+      const formData = { name: data.name, description: data.description, icon: data.icon };
+      const res = await categoryService.create(formData);
+      if (res.success) {
+        toast.success(res.message || "Category created successfully.");
         setIsDialogOpen(false);
         loadCategories();
       }
-    } catch (error: unknown) {
-      const err = error as { response?: { data?: { message?: string } }; message?: string };
-      toast.error(err.response?.data?.message || "Failed to create category.");
+    } catch (err: unknown) {
+      const e = err as { response?: { data?: { message?: string } } };
+      toast.error(e.response?.data?.message || "Failed to create category.");
     } finally {
       setIsSubmitting(false);
     }
   };
 
-  const handleUpdateCategory = async (data: {
-    name: string;
-    description?: string | null;
-    icon?: File | null;
-  }) => {
+  const handleUpdateCategory = async (data: { name: string; description?: string | null; icon?: File | null }) => {
     if (!selectedCategory) return;
     try {
       setIsSubmitting(true);
-      const formData = {
-        id: selectedCategory.id,
-        name: data.name,
-        description: data.description,
-        icon: data.icon,
-      };
-      const response = await categoryService.update(
-        selectedCategory.id,
-        formData
-      );
-      if (response.success) {
-        toast.success(response.message || "Category updated successfully.");
+      const formData = { id: selectedCategory.id, name: data.name, description: data.description, icon: data.icon };
+      const res = await categoryService.update(selectedCategory.id, formData);
+      if (res.success) {
+        toast.success(res.message || "Category updated successfully.");
         setIsDialogOpen(false);
         loadCategories();
       }
-    } catch (error: unknown) {
-      const err = error as { response?: { data?: { message?: string } }; message?: string };
-      toast.error(err.response?.data?.message || "Failed to update category.");
+    } catch (err: unknown) {
+      const e = err as { response?: { data?: { message?: string } } };
+      toast.error(e.response?.data?.message || "Failed to update category.");
     } finally {
       setIsSubmitting(false);
     }
@@ -167,16 +118,10 @@ export default function CategoryManagement() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border/60 pb-5">
         <div className="space-y-1">
           <div className="flex items-center gap-2.5">
-            <div className="flex size-9 items-center justify-center rounded-lg bg-primary/10 text-primary">
-              <Layers className="size-5" />
-            </div>
-            <h1 className="text-2xl font-bold tracking-tight text-foreground">
-              Category Management
-            </h1>
+            <div className="flex size-9 items-center justify-center rounded-lg bg-primary/10 text-primary"><Layers className="size-5" /></div>
+            <h1 className="text-2xl font-bold tracking-tight text-foreground">Category Management</h1>
           </div>
-          <p className="text-sm text-muted-foreground">
-            Create, view, and manage your article categories.
-          </p>
+          <p className="text-sm text-muted-foreground">Create, view, and manage your article categories.</p>
         </div>
       </div>
 
@@ -191,9 +136,9 @@ export default function CategoryManagement() {
         searchTerm={searchTerm}
         onSearchChange={setSearchTerm}
         onPageChange={setPage}
-        onEdit={handleEditOpen}
-        onDelete={handleDeleteOpen}
-        onCreate={handleCreateOpen}
+        onEdit={(cat) => { setSelectedCategory(cat); setIsDialogOpen(true); }}
+        onDelete={(cat) => { setCategoryToDelete(cat); setIsDeleteDialogOpen(true); }}
+        onCreate={() => { setSelectedCategory(null); setIsDialogOpen(true); }}
       />
 
       <CategoryFormDialog

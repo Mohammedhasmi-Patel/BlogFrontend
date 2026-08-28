@@ -1,4 +1,7 @@
 import { PaginationResult } from "@/types/Common/api.type";
+import { CategoryResponseDTO } from "@/types/Category/category.type";
+
+export type BlogStatus = "Draft" | "Published";
 
 export interface GetBlogsRequestDTO {
   pageNumber?: number;
@@ -48,10 +51,26 @@ export interface BlogResponseDTO {
   createdAt: string;
   isLiked?: boolean;
   isBookmarked?: boolean;
-  categories: BlogCategoryResponseDTO[];
+  categories: (BlogCategoryResponseDTO | CategoryResponseDTO)[];
   comments: BlogCommentResponseDTO[];
 }
 
+export interface CreateBlogRequestDTO {
+  title: string;
+  content: string;
+  summary?: string | null;
+  status: string;
+  seoJson?: string | null;
+  coverImage?: File | null;
+  categoryIds: string[];
+}
 
+export interface UploadBlogImageResponseDTO {
+  fileUrl: string;
+  fullUrl: string | null;
+  fileName: string;
+  originalFileName: string | null;
+  fileSize: number;
+}
 
 export type PaginatedBlogsResponseDTO = PaginationResult<BlogResponseDTO>;

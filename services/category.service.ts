@@ -1,6 +1,7 @@
 import axiosInstance from "@/lib/axios/axios";
 import { API_ENDPOINTS } from "@/services/api-endpoints";
 import {
+  CategoryDropdownDTO,
   CategoryResponseDTO,
   CreateCategoryRequestDTO,
   GetCategoriesRequestDTO,
@@ -84,6 +85,13 @@ export const categoryService = {
   delete: async (id: string): Promise<ApiResponse<unknown>> => {
     const url = API_ENDPOINTS.CATEGORY.DELETE.replace("{id}", id).replace(":id", id);
     const response = await axiosInstance.delete<ApiResponse<unknown>>(url);
+    return response.data;
+  },
+
+  getDropdown: async (): Promise<ApiResponse<PaginatedCategoriesResponseDTO>> => {
+    const response = await axiosInstance.get<ApiResponse<PaginatedCategoriesResponseDTO>>(
+      API_ENDPOINTS.DROPDOWN.CATEGORY
+    );
     return response.data;
   },
 };

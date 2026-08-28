@@ -27,4 +27,9 @@ export interface GetCategoriesRequestDTO {
   search?: string;
 }
 
+export interface CategoryDropdownDTO {
+  id: string;
+  name: string;
+}
+
 export type PaginatedCategoriesResponseDTO = PaginationResult<CategoryResponseDTO>;

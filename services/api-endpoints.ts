@@ -6,7 +6,8 @@ export const API_ENDPOINTS = {
   BLOG: {
     GET_ALL: "/api/user/blogs",
     GET_BY_SLUG: "/api/user/blogs/{slug}",
-    CREATE: "/api/admin/blogs",
+    CREATE: "/api/blogs",
+    UPLOAD_IMAGE: "/api/blogs/upload-image",
   },
   COMMENT: {
     CREATE: "/api/comments",
